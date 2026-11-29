@@ -15,4 +15,4 @@ This is a candidate kernel source for the older Android 13-era community tree, n
 - Android 16 binder, GKI/KMI and vendor module compatibility. The available 4.14 tree predates current Android kernel interfaces; compatibility cannot be presumed.
 - Kernel logs and feature tests on the physical target.
 
-No kernel is vendored here and no kernel build has been run.
+The project pins this kernel source as a Git submodule, but this task workspace does not materialize submodule contents. No kernel build has been run.

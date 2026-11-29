@@ -5,6 +5,7 @@
 - [x] Inspect GitHub contents, branches and commit history.
 - [x] Record known upstream hanoip tree and initial configuration facts.
 - [x] Pin the known upstream hanoip device, kernel and Motorola hardware references as submodules (legacy baseline only).
+- [x] Audit exact source revisions, device config, kernel config, dependencies and Android 16 gaps.
 - [ ] Create a local Android source checkout and verify submodule sync/build reproducibility.
 - [ ] Confirm legal/source provenance and project contribution policy.
 
@@ -14,6 +15,7 @@
 - [ ] Record read-only GPT/super/AVB/boot metadata and restore path.
 - [ ] Confirm SKU-specific radio, sensors, camera and display variants.
 - [ ] Obtain authorized local blob extraction inputs and keep outputs private.
+- [x] Prepare safe, read-only ADB collection script; no device was queried.
 
 ## Phase 2 — Android 16 device bring-up
 
@@ -25,6 +27,7 @@
 
 ## Phase 3 — HyperOS integration
 
+- [x] Prepare offline donor package inventory/metadata tools; no donor package was inspected.
 - [ ] Inspect a legally acquired exact HyperOS 3 donor package.
 - [ ] Map component dependencies and licensing for each candidate system/product component.
 - [ ] Integrate only framework/app/resource components that can be adapted while retaining Motorola device vendor/kernel/hardware firmware.
@@ -37,4 +40,4 @@
 - [ ] Produce a reproducible package with checksums and clear restore instructions.
 - [ ] Publish only artifacts whose build and device test evidence is retained.
 
-Current release status: **not bootable, not flashable, no build attempted**.
+Stage 2 source audit and collection tooling are documented. No device data or donor package has been collected, no build or image generation has been attempted, and no device has been flashed. Current release status: **not bootable, not flashable**.

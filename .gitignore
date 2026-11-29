@@ -1,9 +1,19 @@
 # Android build outputs
 out/
-# Keep source checkouts trackable; ignore only locally extracted proprietary blobs.
-vendor/motorola/hanoip/proprietary/
+# Moto vendor directories contain local proprietary extraction output; keep them out of public Git.
+vendor/motorola/hanoip/
+vendor/motorola/hanoip-firmware/
+vendor/motorola/hanoip-vendor/
 *.img
 *.zip
+*.tar
+*.tar.*
+*.tgz
+*.gz
+*.xz
+*.7z
+*.rar
+*.payload
 *.bin
 *.elf
 *.dtb
@@ -24,4 +34,3 @@ work/
 *.swo
 Thumbs.db
 Desktop.ini
-

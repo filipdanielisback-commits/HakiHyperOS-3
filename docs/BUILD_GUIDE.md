@@ -20,7 +20,7 @@ From the root of a complete Android source checkout with this project synced to 
 ```bash
 source build/envsetup.sh
 lunch <verified-product>-userdebug
-mka bacon
+mka
 ```
 
 Do not use this example until a product exists and is verified. Use the build target documented by the selected Android distribution. The helper `scripts/build-rom.sh` performs only prerequisite checks and delegates to the selected build command; it does not fetch sources or fabricate an output.

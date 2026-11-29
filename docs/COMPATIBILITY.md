@@ -2,13 +2,13 @@
 
 ## Platform gap
 
-An official Xiaomi Community post documents HyperOS 3.0.5.0 for Xiaomi 14 Ultra as Android 16. Android 16 is API 36. This establishes one genuine Android 16 HyperOS 3 release, not the base of every HyperOS 3 package. The hanoip reference configuration is LineageOS 20 and inherits Android 12 vendor firmware/API 30. Moving framework code from Android 12/13 to Android 16 requires a full device bring-up and compatibility work; copying a Xiaomi `system`, `product`, or `vendor` partition onto hanoip is not a valid port plan. See [official Xiaomi Community post](https://new-ams.c.mi.com/global/post/2074436) and [AOSP API/build reference](https://source.android.com/docs/setup/reference/build-numbers).
+An official Xiaomi Community post documents one HyperOS 3.0.5.0 Xiaomi 14 Ultra build as Android 16/API 36; that does not establish the base of every donor package. The hanoip reference product fingerprint names a Motorola Android 12 build. Its build files separately set shipping API level 30 and target VNDK 30. API level 30 maps to Android 11, so these variables must not be treated as Android 12/API 31 or as proof of the currently installed vendor image. The exact vendor properties are uncollected. See [official Xiaomi Community post](https://new-ams.c.mi.com/global/post/2074436) and [AOSP API/build reference](https://source.android.com/docs/setup/reference/build-numbers).
 
 ## Hardware/vendor boundary
 
 The donor's proprietary HALs, firmware, radio stack, boot chain, device tree, display and camera tuning are Xiaomi-hardware specific. The Moto port needs Motorola hanoip vendor blobs and Motorola kernel/device configuration. A Xiaomi donor can only contribute framework and selected system/product components after dependency and interface analysis, subject to licensing.
 
-The Android 12 vendor stack is likely a major Android 16 compatibility risk. Treble compatibility, VINTF declarations, VNDK levels, SELinux policy, linker namespaces, media/camera interfaces, and vendor service versions must be tested against the chosen Android 16 framework. The old tree sets target VNDK 30 and shipping API 30; that is evidence of the current baseline, not a demonstrated Android 16 solution.
+The older vendor stack is a compatibility risk, but its actual vendor API/FCM and runtime library properties have not been collected. Treble compatibility, VINTF declarations, VNDK libraries, SELinux policy, linker namespaces, media/camera interfaces, and vendor service versions must be checked against the chosen Android 16 framework. The old tree's target VNDK 30 and shipping API 30 describe its build configuration, not a demonstrated Android 16 solution.
 
 ## Image/partition facts from the reference tree
 
