@@ -19,3 +19,7 @@ Do not assume a separate recovery image is required, that vendor_boot should be 
 ## Status
 
 No donor, image set, VINTF matrix, or physical-device boot result has been verified for this project. Compatibility is **unproven**.
+
+## Stage 3 configuration work
+
+The current upstream product is `lineage_hanoip`, not a HyperOS target. Its `device.mk` imports extracted Motorola files and Lineage/Qualcomm-era packages; its product makefile imports the Lineage common phone configuration. No HakiHyperOS product inheritance was added because the Android 16 build base, Motorola vendor integration, and donor component dependencies are unverified. `scripts/check-device-config.sh` performs static path and declaration checks only; it is not evidence of Android 16 compatibility.

@@ -1,6 +1,6 @@
 # HakiHyperOS 3 for Moto G60 (hanoip)
 
-This repository is the engineering workspace for a real HyperOS 3 port to the Motorola Moto G60 XT2135-2 (`hanoip`). Stage 2 has audited the pinned legacy sources and added safe read-only device-data and donor-package inspection tools. There is no Android source checkout, inspected donor package, proprietary vendor tree, or build output in this repository yet.
+This repository is the engineering workspace for a real HyperOS 3 port to the Motorola Moto G60 XT2135-2 (`hanoip`). Stage 3 adds a static source/configuration auditor for the pinned legacy device and kernel trees. There is no Android source checkout, inspected donor package, proprietary vendor tree, or build output in this repository yet.
 
 ## Current status
 
@@ -8,6 +8,8 @@ This repository is the engineering workspace for a real HyperOS 3 port to the Mo
 - Pinned LineageOS 20 hanoip device and kernel source trees are included as Git submodules for source-level inspection and a legacy bring-up reference. They are not a HyperOS 3 / Android 16 device configuration.
 - Exact submodule revisions, required dependencies, and Android 16 compatibility risks are recorded in [docs/UPSTREAM_AUDIT.md](docs/UPSTREAM_AUDIT.md) and [docs/ANDROID16_BRINGUP.md](docs/ANDROID16_BRINGUP.md).
 - Read-only collection helpers are available in `scripts/`; they have not been run against a phone or donor package.
+- `scripts/check-device-config.sh` checks a materialized checkout's submodule pins, key product/device identifiers, referenced paths, kernel config paths, and basic fstab/super declarations. It does not validate a full Android build or HyperOS compatibility.
+- No HakiHyperOS product makefile has been created: the pinned product inherits LineageOS configuration, while the Android 16 base, Moto vendor interfaces, and donor dependencies are not verified. See [docs/HYPEROS_INTEGRATION.md](docs/HYPEROS_INTEGRATION.md).
 - HyperOS 3 donor firmware has not been selected or inspected. No Xiaomi image is assumed to be compatible with this Motorola device.
 - No ROM has been compiled, packaged, flashed, or boot-tested. Do not treat this repository as a flashable release.
 

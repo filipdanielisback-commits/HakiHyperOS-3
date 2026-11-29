@@ -9,3 +9,5 @@
 - HyperOS framework integration, proprietary redistribution rights and the legacy Moto vendor's compatibility with Android 16/API 36 are unresolved.
 - No Android source checkout or build dependencies are present. No compilation or image generation has been attempted.
 - There is no installation package and no verified flash procedure.
+- Stage 3's local task folder is not a Git checkout and does not materialize any pinned submodules. Python and Bash executables were unavailable, so the static checker and shell/Python syntax checks could not be run. A normal clone with initialized submodules and those runtimes is required.
+- The existing upstream device tree is a LineageOS 20 product, not an Android 16 or HakiHyperOS product. Creating a new product target remains gated on a selected Android 16 manifest and a successful Motorola-vendor baseline bring-up.

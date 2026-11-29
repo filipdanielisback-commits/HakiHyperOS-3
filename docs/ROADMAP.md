@@ -6,6 +6,9 @@
 - [x] Record known upstream hanoip tree and initial configuration facts.
 - [x] Pin the known upstream hanoip device, kernel and Motorola hardware references as submodules (legacy baseline only).
 - [x] Audit exact source revisions, device config, kernel config, dependencies and Android 16 gaps.
+- [x] Implement static device-source/configuration validation without altering the upstream submodule or inventing a HyperOS product.
+- [x] Document the safe boundary and prerequisites for a future HyperOS integration layer.
+- [ ] Materialize and validate all pinned submodules in a full repository checkout; run `scripts/check-device-config.sh` there and resolve reported missing local dependencies.
 - [ ] Create a local Android source checkout and verify submodule sync/build reproducibility.
 - [ ] Confirm legal/source provenance and project contribution policy.
 
@@ -40,4 +43,4 @@
 - [ ] Produce a reproducible package with checksums and clear restore instructions.
 - [ ] Publish only artifacts whose build and device test evidence is retained.
 
-Stage 2 source audit and collection tooling are documented. No device data or donor package has been collected, no build or image generation has been attempted, and no device has been flashed. Current release status: **not bootable, not flashable**.
+Stage 2 source audit and collection tooling are documented. Stage 3 adds a static checker; the local task workspace is not a Git checkout and does not contain the submodule worktrees, so the checker cannot verify the pins or source paths here. No device data or donor package has been collected, no build or image generation has been attempted, and no device has been flashed. Current release status: **not bootable, not flashable**.
