@@ -4,7 +4,8 @@
 
 - [x] Inspect GitHub contents, branches and commit history.
 - [x] Record known upstream hanoip tree and initial configuration facts.
-- [ ] Import/clone the upstream project checkout and preserve its history.
+- [x] Pin the known upstream hanoip device, kernel and Motorola hardware references as submodules (legacy baseline only).
+- [ ] Create a local Android source checkout and verify submodule sync/build reproducibility.
 - [ ] Confirm legal/source provenance and project contribution policy.
 
 ## Phase 1 — hardware baseline

@@ -5,7 +5,7 @@ This repository is the engineering workspace for investigating a real HyperOS 3 
 ## Current status
 
 - The repository originally contained only this README.
-- A public LineageOS 20 hanoip device tree is available as a reference. It is not a HyperOS 3 / Android 16 device configuration.
+- Pinned LineageOS 20 hanoip device and kernel source trees are included as Git submodules for source-level inspection and a legacy bring-up reference. They are not a HyperOS 3 / Android 16 device configuration.
 - HyperOS 3 donor firmware has not been selected or inspected. No Xiaomi image is assumed to be compatible with this Motorola device.
 - No ROM has been compiled, packaged, flashed, or boot-tested. Do not treat this repository as a flashable release.
 
@@ -13,11 +13,11 @@ See [docs/ROADMAP.md](docs/ROADMAP.md) for the gated development plan and [docs/
 
 ## Repository layout
 
-`device/`, `vendor/`, and `kernel/` are reserved for source imported or developed after its origin, license, revision, and compatibility are checked. Proprietary firmware files and generated images must not be committed.
+`device/motorola/hanoip`, `kernel/motorola/sm6150`, and `hardware/motorola` are pinned upstream Git submodules. Their Android 13-era baseline must be ported and reviewed before any Android 16 use. `vendor/` is intentionally not included: obtain proprietary files only from an authorized XT2135-2 source. Proprietary firmware files and generated images must not be committed.
 
 ## Build status
 
-There is no build target yet. The helper in `scripts/build-rom.sh` intentionally stops unless a complete Android source tree and a device product are present. Follow [docs/BUILD_GUIDE.md](docs/BUILD_GUIDE.md) only after the prerequisite work is complete.
+There is no HyperOS build target yet. The upstream device tree has a `lineage_hanoip` product for its original LineageOS branch, but that is not a HakiHyperOS product. The helper in `scripts/build-rom.sh` intentionally stops unless a complete Android source tree and a selected device product are present. Follow [docs/BUILD_GUIDE.md](docs/BUILD_GUIDE.md) only after the prerequisite work is complete.
 
 ## Safety and licensing
 

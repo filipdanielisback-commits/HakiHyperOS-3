@@ -1,0 +1,9 @@
+[submodule "device/motorola/hanoip"]
+	path = device/motorola/hanoip
+	url = https://github.com/motorola-sm6150-devs/device_motorola_hanoip.git
+[submodule "kernel/motorola/sm6150"]
+	path = kernel/motorola/sm6150
+	url = https://github.com/sm6150-motorola/android_kernel_motorola_sm6150.git
+[submodule "hardware/motorola"]
+	path = hardware/motorola
+	url = https://github.com/moto-common/android_hardware_motorola.git
