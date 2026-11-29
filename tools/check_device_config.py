@@ -75,9 +75,11 @@ class Audit:
         device = self.root / "device/motorola/hanoip"
         board = device / "BoardConfig.mk"
         products = device / "AndroidProducts.mk"
+        soong = device / "Android.bp"
+        makefile = device / "Android.mk"
         product = device / "lineage_hanoip.mk"
         device_mk = device / "device.mk"
-        for path in (board, products, product, device_mk):
+        for path in (board, products, soong, makefile, product, device_mk):
             self.check(path.is_file(), f"{path.relative_to(self.root)} exists",
                        f"missing required upstream device file: {path.relative_to(self.root)}")
         if not all(p.is_file() for p in (board, products, product, device_mk)):
@@ -87,6 +89,7 @@ class Audit:
         product_text = product.read_text(encoding="utf-8", errors="replace")
         products_text = products.read_text(encoding="utf-8", errors="replace")
         device_text = device_mk.read_text(encoding="utf-8", errors="replace")
+        soong_text = soong.read_text(encoding="utf-8", errors="replace")
 
         self.check("TARGET_BOARD_PLATFORM := sm6150" in board_text,
                    "platform declaration is sm6150", "unexpected TARGET_BOARD_PLATFORM")
@@ -133,6 +136,15 @@ class Audit:
                 self.check((self.root / rel).exists(), f"referenced dependency exists: {rel}",
                            f"missing referenced dependency: {rel}")
             # Android platform variables and framework paths are resolved only in a full source tree.
+
+        imports_match = re.search(r"imports\s*:\s*\[(.*?)\]", soong_text, re.S)
+        if imports_match:
+            imports = re.findall(r'"([^"]+)"', imports_match.group(1))
+            for rel in imports:
+                self.check((self.root / rel).is_dir(), f"Soong namespace import exists: {rel}",
+                           f"missing Soong namespace dependency: {rel}")
+        else:
+            self.warn("Soong namespace imports could not be parsed")
 
         fstab = device / "rootdir/etc/fstab.qcom"
         self.check(fstab.is_file(), "upstream fstab exists", "missing rootdir/etc/fstab.qcom")
