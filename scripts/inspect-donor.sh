@@ -27,7 +27,7 @@ status=0
     printf 'Collected UTC: %s\n' "$stamp"
     printf 'Original package path: %s\n\n' "$package"
     printf '== Inspection tool availability ==\n'
-    for tool in python3 file sha256sum shasum unzip zipinfo tar 7z avbtool lpdump; do
+    for tool in python3 file sha256sum shasum unzip zipinfo tar 7z timeout avbtool lpdump; do
         if command -v "$tool" >/dev/null 2>&1; then
             printf '%s: available\n' "$tool"
         else
@@ -45,9 +45,9 @@ status=0
         python3 "$inspector" "$package" "$output_dir" || status=$?
         case "$package" in
             *.7z|*.7Z|*.rar|*.RAR)
-                if command -v 7z >/dev/null 2>&1; then
+                if command -v 7z >/dev/null 2>&1 && command -v timeout >/dev/null 2>&1; then
                     printf '\n== 7-Zip listing (list mode only; no extraction) ==\n'
-                    if 7z l -slt "$package" >"$output_dir/7z-archive-list.txt" 2>&1; then
+                    if timeout 30s 7z l -slt "$package" >"$output_dir/7z-archive-list.txt" 2>&1; then
                         awk '
                             $0 == "----------" { in_entries = 1; next }
                             in_entries && /^Path = / {
@@ -64,6 +64,8 @@ status=0
                         printf '7-Zip could not list this package.\n'
                         status=2
                     fi
+                elif command -v 7z >/dev/null 2>&1; then
+                    printf '\n7-Zip/RAR contents not listed: timeout tool is missing, so list mode was skipped.\n'
                 else
                     printf '\n7-Zip/RAR contents not listed: optional 7z tool is missing.\n'
                 fi
