@@ -1,0 +1,27 @@
+# Android build outputs
+out/
+# Keep source checkouts trackable; ignore only locally extracted proprietary blobs.
+vendor/motorola/hanoip/proprietary/
+*.img
+*.zip
+*.bin
+*.elf
+*.dtb
+*.dtbo
+*.ko
+*.apk
+*.apex
+*.log
+*.dump
+*.raw
+
+# Local Android source/build state
+.repo/
+.ccache/
+ccache/
+work/
+*.swp
+*.swo
+Thumbs.db
+Desktop.ini
+
