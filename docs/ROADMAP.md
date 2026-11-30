@@ -9,7 +9,10 @@
 - [x] Implement static device-source/configuration validation without altering the upstream submodule or inventing a HyperOS product.
 - [x] Document the safe boundary and prerequisites for a future HyperOS integration layer.
 - [ ] Materialize and validate all pinned submodules in a full repository checkout; run `scripts/check-device-config.sh` there and resolve reported missing local dependencies.
-- [ ] Create a local Android source checkout and verify submodule sync/build reproducibility.
+- [x] Inspect the pinned device, kernel and Motorola hardware sources in a Git checkout.
+- [x] Select a maintained Android 16 base candidate and pin the manifest repository commit.
+- [ ] Sync Android source on a supported Linux build host and create a resolved manifest lockfile.
+- [ ] Resolve the missing kernel config fragment and Android 16 dependency revisions.
 - [ ] Confirm legal/source provenance and project contribution policy.
 
 ## Phase 1 — hardware baseline
@@ -22,7 +25,10 @@
 
 ## Phase 2 — Android 16 device bring-up
 
-- [ ] Choose a maintained Android 16 base and pin all manifests.
+- [x] Identify LineageOS 23.2 as the Android 16 base candidate; its source project revisions are not yet locked.
+- [ ] Verify a supported Linux build host and sync the pinned Android manifest.
+- [ ] Collect authorized XT2135-2 stock firmware/device data and extract Motorola files locally.
+- [ ] Resolve VINTF/HAL, VNDK, SELinux, boot, partition and kernel source/config blockers.
 - [ ] Port the device/common trees and kernel integration to that base.
 - [ ] Build a baseline Android 16 ROM using Motorola vendor blobs.
 - [ ] Resolve VINTF, VNDK, SELinux, boot, dynamic partition and recovery issues.
@@ -43,4 +49,4 @@
 - [ ] Produce a reproducible package with checksums and clear restore instructions.
 - [ ] Publish only artifacts whose build and device test evidence is retained.
 
-Stage 2 source audit and collection tooling are documented. Stage 3 adds a static checker; the local task workspace is not a Git checkout and does not contain the submodule worktrees, so the checker cannot verify the pins or source paths here. No device data or donor package has been collected, no build or image generation has been attempted, and no device has been flashed. Current release status: **not bootable, not flashable**.
+Stage 4 selected and pinned a LineageOS 23.2 manifest snapshot and inspected the device/kernel source checkout. The machine lacks the documented Android build resources and a usable Linux environment. Device firmware and VINTF data are still missing; the pinned kernel request also names a config fragment absent from that kernel commit. No Android build, image generation, donor inspection, device query or flash was performed. Current release status: **not bootable, not flashable**. See [ANDROID16_FOUNDATION.md](ANDROID16_FOUNDATION.md).

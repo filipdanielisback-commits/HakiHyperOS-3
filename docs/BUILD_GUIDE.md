@@ -2,16 +2,16 @@
 
 ## Current state
 
-This project does not contain an Android source tree or a buildable `hanoip` product. Android 16 / HyperOS 3 framework sources, Motorola proprietary extraction inputs, and a compatible device tree/kernel revision are missing. A ROM build cannot be attempted meaningfully yet.
+This project does not contain an Android source tree or a buildable Android 16 `hanoip` product. LineageOS 23.2 is selected as the source base candidate; its manifest snapshot and unresolved project lock are documented in [ANDROID16_FOUNDATION.md](ANDROID16_FOUNDATION.md). Motorola stock inputs, compatible device/kernel revisions, a Linux build host and a product definition are still missing. No HyperOS integration is part of the foundation build.
 
 ## Required before a first build
 
-1. Select a reproducible Android 16 base and record manifest/tag/revision.
-2. Establish an Android 16-capable hanoip device/common tree, kernel source/config and required hardware repositories; pin revisions and verify licenses.
-3. Extract blobs locally from authorized XT2135-2 Android 12 firmware/device. Keep proprietary output out of Git unless redistribution rights are proven.
-4. Establish vendor/API compatibility and pass build-time VINTF checks; resolve platform policy and sepolicy issues.
-5. Decide which genuine HyperOS system/product components can legally and technically be integrated, based on inspected donor files.
-6. Provide a Linux build host with current Android build dependencies, Java version specified by the chosen Android branch, adequate memory and several hundred GB of free disk space. Verify exact requirements against that branch's official build docs.
+1. Use the pinned manifest snapshot with `repo init -u https://github.com/LineageOS/android.git -b 84e40f4b7f32360505019b1fc468392766e5003c --manifest-upstream-branch=lineage-23.2 --git-lfs`, sync, then save resolved revisions with `repo manifest -r -o manifests/lineage-23.2-resolved.xml`. These steps require Linux and have not been run here.
+2. Resolve the concrete mismatch where the pinned hanoip BoardConfig requests the absent `lineage-moto-sdmsteppe.config`. Pin compatible Android 16 device/common, kernel and hardware dependencies; record their license and exact source revisions.
+3. Obtain XT2135-2 stock build/partition/VINTF evidence and authorized Motorola firmware inputs. The existing upstream extraction script may be used locally after verifying the source build; keep generated proprietary files out of Git.
+4. Compare the actual vendor manifests/HALs and runtime libraries against LineageOS 23.2 VINTF, linker/VNDK and SELinux requirements. Run the platform's checkvintf, policy compilation and kernel configuration checks.
+5. Verify boot header, ramdisk, DTB/DTBO, AVB, partition layout and module pairing against the XT2135-2 stock images/readback before preparing an Android 16 product.
+6. Provide a 64-bit Linux build host with at least 64 GB RAM and 400 GB free disk, plus branch-required packages/tools. Verify current requirements against [AOSP's build host requirements](https://source.android.com/docs/setup/start/requirements).
 
 ## Build invocation
 
@@ -23,7 +23,7 @@ lunch <verified-product>-userdebug
 mka
 ```
 
-Do not use this example until a product exists and is verified. Use the build target documented by the selected Android distribution. The helper `scripts/build-rom.sh` performs only prerequisite checks and delegates to the selected build command; it does not fetch sources or fabricate an output.
+Do not use this example until an Android 16 product exists and its dependencies are verified. Use the build target documented by LineageOS. HyperOS donor inspection and integration occur only after a Motorola-vendor baseline build is reproducible. The helper `scripts/build-rom.sh` performs only prerequisite checks and delegates to the selected build command; it does not fetch sources or fabricate an output.
 
 ## Reproducibility
 

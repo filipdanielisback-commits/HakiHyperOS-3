@@ -15,4 +15,14 @@ This is a candidate kernel source for the older Android 13-era community tree, n
 - Android 16 binder, GKI/KMI and vendor module compatibility. The available 4.14 tree predates current Android kernel interfaces; compatibility cannot be presumed.
 - Kernel logs and feature tests on the physical target.
 
-The project pins this kernel source as a Git submodule, but this task workspace does not materialize submodule contents. No kernel build has been run.
+## Stage 4 exact-source audit
+
+The full Git object history was fetched at the pinned commit. The matching device BoardConfig requests these fragments:
+
+- `vendor/sdmsteppe-perf_defconfig` — present.
+- `vendor/ext_config/moto-sdmsteppe.config` — present.
+- `vendor/ext_config/moto-sdmmagpie-hanoip.config` — present.
+- `vendor/debugfs.config` — present.
+- `vendor/ext_config/lineage-moto-sdmsteppe.config` — **absent from the pinned kernel tree**.
+
+This is a concrete device/kernel source mismatch. No replacement fragment is inferred. The kernel source also has no advertised `lineage-23.2` branch; the latest listed branch is `lineage-21`. Its Android 16 compatibility is unknown. A Windows sparse worktree was necessary because paths such as `drivers/.../aux.c` are reserved by Windows; no kernel configuration or build was run.

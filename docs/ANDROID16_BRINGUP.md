@@ -1,6 +1,6 @@
 # Android 16 bring-up compatibility: hanoip
 
-This is a source-based risk assessment only. No XT2135-2 vendor image, VINTF data, donor package, Android 16 source checkout, or device logs have been analyzed. **Compatibility remains untested.**
+This is a source-based risk assessment updated after Stage 4. The official LineageOS 23.2 manifest snapshot is pinned in [ANDROID16_FOUNDATION.md](ANDROID16_FOUNDATION.md), but no Android source checkout, XT2135-2 vendor image, VINTF data, donor package or device logs have been analyzed. **Compatibility remains untested.**
 
 ## Confirmed project-tree facts
 
@@ -8,6 +8,7 @@ This is a source-based risk assessment only. No XT2135-2 vendor image, VINTF dat
 - The same makefiles declare shipping API level 30 and target/extra VNDK 30. Android 12 is API 31, while API 30 is Android 11. These build variables are separate from the later stock fingerprint and do not establish the actual current vendor partition's `ro.vendor.build.version.sdk` or `ro.vndk.version`.
 - The tree inventory has no VINTF manifest XML. Its proprietary vendor outputs and their manifest fragments are absent.
 - The pinned kernel is the community SM6150 tree at Linux 4.14.190; no Android 16 kernel build or boot test exists.
+- `BoardConfig.mk` requests `vendor/ext_config/lineage-moto-sdmsteppe.config`, but this exact kernel commit does not contain that file. This is a confirmed source mismatch; the intended replacement or source revision is unknown.
 
 ## VINTF and FCM
 
@@ -31,7 +32,7 @@ The source pin is Linux 4.14.190, not a GKI kernel. AOSP describes GKI/KMI as a 
 
 ## Confirmed blockers vs hypotheses
 
-**Confirmed:** no Android 16 device product; no vendor blobs or VINTF manifest; no physical-device data; old branch targets LineageOS 20; kernel pin is 4.14.190; no build or boot evidence.
+**Confirmed:** no Android 16 device product; no vendor blobs or checked-in VINTF manifest; no physical-device data; old branch targets LineageOS 20; kernel pin is 4.14.190; one requested config fragment is absent; no build or boot evidence. The selected LineageOS 23.2 manifest is a base candidate, not a device compatibility result.
 
 **Risks to test, not established failures:** old HIDL/Qualcomm interfaces may not satisfy Android 16 framework use; native vendor library dependencies may not resolve; sepolicy may need version maps and device rules; the 4.14 kernel may lack interfaces or patches needed by the chosen base; stock boot/AVB/dynamic-partition assumptions may differ from the legacy tree.
 
