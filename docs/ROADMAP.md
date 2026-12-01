@@ -22,6 +22,8 @@
 - [ ] Confirm SKU-specific radio, sensors, camera and display variants.
 - [ ] Obtain authorized local blob extraction inputs and keep outputs private.
 - [x] Prepare safe, read-only ADB collection script; no device was queried.
+- [x] Stage 5A: prepare hanoip-specific ADB collector and offline audit report tool; no phone was connected or queried.
+- [ ] Stage 5B: run the collector on an authorized XT2135-2 and review real device evidence. No ADB/device command is part of Stage 5A.
 
 ## Phase 2 — Android 16 device bring-up
 

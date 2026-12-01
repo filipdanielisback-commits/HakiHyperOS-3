@@ -11,6 +11,7 @@ This repository is the engineering workspace for a real HyperOS 3 port to the Mo
 - `scripts/check-device-config.sh` checks a materialized checkout's submodule pins, key product/device identifiers, referenced paths, kernel config paths, and basic fstab/super declarations. It does not validate a full Android build or HyperOS compatibility.
 - No HakiHyperOS product makefile has been created: the pinned product inherits LineageOS configuration, while the Android 16 base, Moto vendor interfaces, and donor dependencies are not verified. See [docs/HYPEROS_INTEGRATION.md](docs/HYPEROS_INTEGRATION.md).
 - Android 16 base pin, environment limits, device/kernel blockers and the exact next stage are recorded in [docs/ANDROID16_FOUNDATION.md](docs/ANDROID16_FOUNDATION.md).
+- Stage 5A prepares a privacy-limited, read-only Moto G60 ADB collector and report generator. It is preparation only: no phone was connected or queried. Stage 5B is the actual authorized device evidence collection and review; see [docs/MOTO_G60_DEVICE_AUDIT.md](docs/MOTO_G60_DEVICE_AUDIT.md).
 - HyperOS 3 donor firmware has not been selected or inspected. No Xiaomi image is assumed to be compatible with this Motorola device.
 - No ROM has been compiled, packaged, flashed, or boot-tested. Do not treat this repository as a flashable release.
 
